@@ -14,10 +14,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ven
 import makefun_bars
 
 HISTORY = {}
-REBALANCE_EVERY = 12
+REBALANCE_EVERY = 8
 MAX_NAMES = 3
 EXPOSURE = 0.5
-HURDLE = 0.05
+HURDLE = 0.02
 MIN_TRADE = 25_000_000
 
 
