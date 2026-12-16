@@ -14,21 +14,21 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ven
 import makefun_bars
 
 HISTORY = {}
-REBALANCE_EVERY = 6
+REBALANCE_EVERY = 12
 MAX_NAMES = 3
-EXPOSURE = 0.75
-HURDLE = 0.002
+EXPOSURE = 0.5
+HURDLE = 0.05
 MIN_TRADE = 25_000_000
 
 
 def momentum_score(series):
-    if len(series) < 25:
+    if len(series) < 49:
         return None
-    ret24 = series[-1] / series[-25] - 1.0
-    ret12 = series[-1] / series[-13] - 1.0
+    ret24 = series[-1] / series[-49] - 1.0
+    ret12 = series[-1] / series[-25] - 1.0
     if ret12 <= 0:
         return None
-    rets = [math.log(series[i] / series[i - 1]) for i in range(len(series) - 24, len(series))]
+    rets = [math.log(series[i] / series[i - 1]) for i in range(len(series) - 48, len(series))]
     mean = sum(rets) / len(rets)
     var = sum((r - mean) ** 2 for r in rets) / len(rets)
     vol = math.sqrt(var) * math.sqrt(24)
